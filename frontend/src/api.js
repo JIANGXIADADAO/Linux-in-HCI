@@ -1,0 +1,123 @@
+const BASE = "http://localhost:8000/api";
+
+export function getApiKey() {
+  return localStorage.getItem("deepseek_api_key") || "";
+}
+
+export function setApiKey(key) {
+  localStorage.setItem("deepseek_api_key", key);
+}
+
+function aiHeaders() {
+  const key = getApiKey();
+  const headers = { "Content-Type": "application/json" };
+  if (key) headers["X-API-Key"] = key;
+  return headers;
+}
+
+export async function createProject(githubUrl) {
+  const res = await fetch(`${BASE}/projects/`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ github_url: githubUrl }),
+  });
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.detail || "创建项目失败");
+  }
+  return res.json();
+}
+
+export async function getProject(projectId) {
+  const res = await fetch(`${BASE}/projects/${projectId}`);
+  if (!res.ok) throw new Error("项目不存在");
+  return res.json();
+}
+
+export async function listProjects() {
+  const res = await fetch(`${BASE}/projects/`);
+  return res.json();
+}
+
+export async function analyzeProject(projectId) {
+  const res = await fetch(`${BASE}/lessons/analyze/${projectId}`, { method: "POST", headers: aiHeaders() });
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.detail || "分析失败");
+  }
+  return res.json();
+}
+
+export async function generateFlow(projectId) {
+  const res = await fetch(`${BASE}/lessons/flow/${projectId}`, { method: "POST", headers: aiHeaders() });
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.detail || "生成流程失败");
+  }
+  return res.json();
+}
+
+export async function getFlow(projectId) {
+  const res = await fetch(`${BASE}/lessons/flow/${projectId}`);
+  if (!res.ok) return null;
+  return res.json();
+}
+
+export async function generateLessons(projectId) {
+  const res = await fetch(`${BASE}/lessons/generate/${projectId}`, { method: "POST", headers: aiHeaders() });
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.detail || "生成课程失败");
+  }
+  return res.json();
+}
+
+export async function listLessons(projectId) {
+  const res = await fetch(`${BASE}/lessons/list/${projectId}`);
+  return res.json();
+}
+
+export async function getLesson(lessonId) {
+  const res = await fetch(`${BASE}/lessons/detail/${lessonId}`);
+  if (!res.ok) throw new Error("课程不存在");
+  return res.json();
+}
+
+export async function generateLinuxSummary(projectId) {
+  const res = await fetch(`${BASE}/lessons/linux-summary/${projectId}`, { method: "POST", headers: aiHeaders() });
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.detail || "生成失败");
+  }
+  return res.json();
+}
+
+export async function getLinuxSummary(projectId) {
+  const res = await fetch(`${BASE}/lessons/linux-summary/${projectId}`);
+  if (!res.ok) return null;
+  return res.json();
+}
+
+export async function saveProgress(projectId, lessonId, completed) {
+  const res = await fetch(`${BASE}/learning/progress`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ project_id: projectId, lesson_id: lessonId, completed }),
+  });
+  return res.json();
+}
+
+export async function getProgress(projectId) {
+  const res = await fetch(`${BASE}/learning/progress/${projectId}`);
+  return res.json();
+}
+
+export async function getDashboard() {
+  const res = await fetch(`${BASE}/learning/dashboard`);
+  return res.json();
+}
+
+export async function resetProgress(projectId) {
+  const res = await fetch(`${BASE}/learning/reset/${projectId}`, { method: "POST" });
+  return res.json();
+}
