@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getLesson, listLessons, saveProgress, getProgress } from "../api";
+import ChatSidebar from "./ChatSidebar";
 
 export default function LearnPage() {
   const { id, lessonId } = useParams();
@@ -165,6 +166,8 @@ export default function LearnPage() {
           })}
         </div>
       </div>
+
+      <ChatSidebar projectId={projectId} lessonId={parseInt(lessonId)} />
     </div>
   );
 }

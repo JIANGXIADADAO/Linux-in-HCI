@@ -55,3 +55,12 @@ class ProjectProgress(BaseModel):
     completed_lessons: int
     total_lessons: int
     progress_pct: float
+
+
+class ChatRequest(BaseModel):
+    lesson_id: int
+    messages: list[dict]  # [{role, content}]
+
+
+class ChatResponse(BaseModel):
+    reply: str

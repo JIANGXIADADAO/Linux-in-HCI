@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from contextlib import asynccontextmanager
 from database import engine, Base
-from routers import projects, lessons, learning
+from routers import projects, lessons, learning, chat
 
 Base.metadata.create_all(bind=engine)
 
@@ -31,6 +31,7 @@ app = FastAPI(title="Linux_in_HCI API", version="1.0.0", lifespan=lifespan)
 # Routers first so they take precedence over SPA fallback
 app.include_router(projects.router)
 app.include_router(lessons.router)
+app.include_router(chat.router)
 app.include_router(learning.router)
 
 if IS_PROD:
@@ -39,16 +40,18 @@ if IS_PROD:
     if os.path.isdir(frontend_dir):
         app.mount("/assets", StaticFiles(directory=os.path.join(frontend_dir, "assets")), name="assets")
 
+        _nocache = {"Cache-Control": "no-cache, no-store, must-revalidate"}
+
         @app.get("/")
         async def serve_index():
-            return FileResponse(os.path.join(frontend_dir, "index.html"))
+            return FileResponse(os.path.join(frontend_dir, "index.html"), headers=_nocache)
 
         @app.get("/{path:path}")
         async def spa_fallback(path: str):
             file_path = os.path.join(frontend_dir, path)
             if os.path.isfile(file_path):
                 return FileResponse(file_path)
-            return FileResponse(os.path.join(frontend_dir, "index.html"))
+            return FileResponse(os.path.join(frontend_dir, "index.html"), headers=_nocache)
 else:
     app.add_middleware(
         CORSMiddleware,
