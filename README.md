@@ -75,13 +75,19 @@ F006（独立，贯穿全流程）
 
 ## 立即使用
 
-### 方式 1：双击 exe（推荐）
+### 方式 1：手机/浏览器直接打开（推荐）
+
+无需下载，手机电脑都能用：
+
+**[jiangxiadadao-linux-in-hci.hf.space](https://jiangxiadadao-linux-in-hci.hf.space/)**
+
+### 方式 2：双击 exe
 
 下载 `Linux_in_HCI.exe`（22MB），双击即用。自动打开浏览器，无需安装任何环境。
 
 关闭控制台窗口即可停止。
 
-### 方式 2：开发模式
+### 方式 3：开发模式
 
 ```bash
 # 需要 Python 3.10+ 和 Node.js 18+
