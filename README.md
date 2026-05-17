@@ -1,3 +1,12 @@
+---
+title: Linux_in_HCI
+emoji: 🐧
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+---
+
 # Linux_in_HCI — 从 GitHub 项目学 Linux
 
 [![Version](https://img.shields.io/badge/version-v2.0-blue)]()

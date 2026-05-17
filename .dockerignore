@@ -1,0 +1,16 @@
+node_modules/
+.git/
+__pycache__/
+*.pyc
+*.db
+dist/
+build/
+*.exe
+.venv/
+.vscode/
+.claude/
+.claude-project/
+v1/
+v2/
+v3/
+*.lnk

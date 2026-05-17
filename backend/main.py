@@ -1,6 +1,5 @@
 import os
 import sys
-import webbrowser
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -21,8 +20,10 @@ else:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    if IS_PROD:
-        webbrowser.open("http://localhost:8000")
+    if getattr(sys, "frozen", False):
+        import webbrowser
+        import random
+        webbrowser.open_new(f"http://localhost:8000/?_={random.randint(10000, 99999)}")
     yield
 
 

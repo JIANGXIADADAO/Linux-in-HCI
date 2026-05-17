@@ -1,4 +1,4 @@
-const BASE = "http://localhost:8000/api";
+const BASE = window.location.origin + "/api";
 
 export function getApiKey() {
   return localStorage.getItem("deepseek_api_key") || "";
